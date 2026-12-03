@@ -74,8 +74,9 @@ header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 8
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:18px}
 .card{display:flex;flex-direction:column;background:var(--bg);border:1px solid var(--line);border-radius:16px;overflow:hidden;transition:transform .2s,border-color .2s}
 .card:hover{transform:translateY(-3px);border-color:var(--ink)}
-.thumb{height:132px;background:var(--mint);color:var(--mint-ink);display:block}
-.thumb svg{width:100%;height:100%;display:block}
+.thumb{aspect-ratio:8/5;background:var(--mint);color:var(--mint-ink);display:block;overflow:hidden}
+.thumb svg,.thumb img{width:100%;height:100%;display:block;object-fit:cover;object-position:top}
+.card:hover .thumb img{transform:scale(1.03)}.thumb img{transition:transform .3s}
 .body{padding:18px 20px 20px;display:flex;flex-direction:column;gap:10px;flex:1}
 .client{font-size:13px;color:var(--mute)}
 .body p{margin:0;color:var(--mute);font-size:15px}
@@ -123,7 +124,7 @@ header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 8
 footer{background:#0f1412;color:#9aa59f;font-size:14px;padding:20px max(5vw,16px);border-top:1px solid #2a332e}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
 @media(max-width:760px){.contact .wrap{grid-template-columns:1fr}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.card{transition:none}.card:hover{transform:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.card,.thumb img{transition:none}.card:hover .thumb img{transform:none}.card:hover{transform:none}}
 </style>
 </head>
 <body>
@@ -257,46 +258,46 @@ const GH = "https://github.com/brmsyh/";
 const PROJECTS = [
   {t:"Pasalytics — IP knowledge assistant", c:"Gen AI case study · IP firm SOPs + Indonesian IP regulations", cat:"ai",
    d:"Ask an IP firm's SOPs anything: Gemini-powered RAG with hybrid search, source citations and a zero-hallucination evaluation.",
-   tags:["RAG","Google Gemini","Hybrid search","Streamlit"], live:"https://pasalytics.streamlit.app", repo:GH+"pasalytics", art:"rag"},
+   tags:["RAG","Google Gemini","Hybrid search","Streamlit"], live:"https://pasalytics.streamlit.app", repo:GH+"pasalytics", img:"images/pasalytics.jpg", art:"rag"},
   {t:"Procurement spend cube", c:"Upstream oil & gas operator", cat:"bi",
    d:"Spend cube and automatic classification of 855k purchase-order lines, with an interactive dashboard for category managers.",
-   tags:["Python","scikit-learn","Dashboard"], repo:GH+"og-procurement-spend-cube", art:"cube"},
+   tags:["Python","scikit-learn","Dashboard"], repo:GH+"og-procurement-spend-cube", img:"images/og-procurement-spend-cube.jpg", art:"cube"},
   {t:"Global litigation outcome analytics", c:"Global disputes practice", cat:"bi",
    d:"End-to-end litigation outcome analytics: Python data cleaning, KPI analysis and an interactive dashboard.",
-   tags:["Python","KPI analysis","Dashboard"], repo:GH+"global-litigation-outcome-analytics", art:"line"},
+   tags:["Python","KPI analysis","Dashboard"], repo:GH+"global-litigation-outcome-analytics", img:"images/global-litigation-outcome-analytics.jpg", art:"line"},
   {t:"Online purchase intent", c:"E-commerce client · Brazil", cat:"ai",
    d:"Predicts which sessions convert: data cleaning, EDA, tuned gradient boosting and a Streamlit app for marketing teams.",
-   tags:["Gradient boosting","Python","Streamlit"], live:"https://online-purchase-intent.streamlit.app", repo:GH+"online-purchase-intent", art:"bars"},
+   tags:["Gradient boosting","Python","Streamlit"], live:"https://online-purchase-intent.streamlit.app", repo:GH+"online-purchase-intent", img:"images/online-purchase-intent.jpg", art:"bars"},
   {t:"Commercial property leasing analytics", c:"26-building portfolio · Bulgaria", cat:"bi",
    d:"PostgreSQL pipeline, SQL analysis and a Tableau dashboard tracing vacancy and tenant churn across the portfolio.",
-   tags:["PostgreSQL","SQL","Tableau"], repo:GH+"bg-commercial-property-leasing-analytics", art:"bars"},
+   tags:["PostgreSQL","SQL","Tableau"], repo:GH+"bg-commercial-property-leasing-analytics", img:"images/bg-commercial-property-leasing-analytics.jpg", art:"bars"},
   {t:"AI operations audit: top time drains", c:"3PL logistics company · Japan", cat:"ai",
    d:"Time-drain analysis with ROI estimates, an NLP email classifier and a Streamlit dashboard showing where automation pays back first.",
-   tags:["NLP","ROI analysis","Streamlit"], repo:GH+"jp-3pl-ai-ops-audit", art:"pareto"},
+   tags:["NLP","ROI analysis","Streamlit"], repo:GH+"jp-3pl-ai-ops-audit", img:"images/jp-3pl-ai-ops-audit.jpg", art:"pareto"},
   {t:"Trademark logo similarity search", c:"IP use case", cat:"ai",
    d:"Visual search for similar trademark logos using CLIP embeddings, triplet-loss fine-tuning and a FAISS index.",
-   tags:["Deep learning","CLIP","FAISS"], repo:GH+"trademark-logo-similarity", art:"dots"},
+   tags:["Deep learning","CLIP","FAISS"], repo:GH+"trademark-logo-similarity", img:"images/trademark-logo-similarity.jpg", art:"dots"},
   {t:"Trademark filing analytics", c:"13.5k trademark filings", cat:"bi",
    d:"SQL analysis of filing demand trends, processing time, agent performance and similar-mark detection.",
-   tags:["SQL","PostgreSQL","IP analytics"], repo:GH+"trademark-filing-analytics", art:"bars"},
+   tags:["SQL","PostgreSQL","IP analytics"], repo:GH+"trademark-filing-analytics", img:"images/trademark-filing-analytics.jpg", art:"bars"},
   {t:"Marketing data pipeline for consumer behaviour", c:"Consumer marketing data", cat:"de",
    d:"From messy CSV to an analytics-ready PostgreSQL warehouse in third normal form, built with pandas.",
-   tags:["PostgreSQL","ETL","pandas"], repo:GH+"marketing-data-pipeline-for-consumer-behavior-in-PostgreSQL", art:"flow"},
+   tags:["PostgreSQL","ETL","pandas"], repo:GH+"marketing-data-pipeline-for-consumer-behavior-in-PostgreSQL", img:"images/marketing-data-pipeline.jpg", art:"flow"},
   {t:"Social listening baseline: UK heat pumps", c:"UK energy market · Q1–Q3 2026", cat:"bi",
    d:"Why gas-boiler households have or haven't switched to heat pumps: Boolean queries, a 250-term keyword library and voice/content-type separation.",
-   tags:["Social listening","Boolean search","Reporting"], repo:GH+"uk-heat-pump-social-listening-baseline", art:"dots"},
+   tags:["Social listening","Boolean search","Reporting"], repo:GH+"uk-heat-pump-social-listening-baseline", img:"images/uk-heat-pump-social-listening.jpg", art:"dots"},
   {t:"Customer review sentiment analysis", c:"Retail reviews", cat:"ai",
    d:"End-to-end NLP pipeline that classifies review sentiment, with a Streamlit app to explore the results.",
-   tags:["NLP","Machine learning","Streamlit"], repo:GH+"review-sentiment-analysis", art:"pareto"},
+   tags:["NLP","Machine learning","Streamlit"], repo:GH+"review-sentiment-analysis", img:"images/review-sentiment-analysis.jpg", art:"pareto"},
   {t:"Hotel booking demand analysis", c:"Hospitality analytics", cat:"bi",
    d:"Power BI analysis of booking demand, cancellations, customer segments and room demand stability.",
-   tags:["Power BI","DAX","Segmentation"], repo:GH+"hotel-booking-demand-analysis-with-power-bi", art:"bars"},
+   tags:["Power BI","DAX","Segmentation"], repo:GH+"hotel-booking-demand-analysis-with-power-bi", img:"images/hotel-booking-power-bi.jpg", art:"bars"},
   {t:"Premier League season forecast", c:"Sports analytics", cat:"ai",
    d:"Poisson team ratings and 20,000 Monte Carlo simulations, backtested on five seasons: where will Liverpool finish in 2026-27?",
-   tags:["Poisson model","Monte Carlo","Python"], repo:GH+"premier-league-season-forecast", art:"line"},
+   tags:["Poisson model","Monte Carlo","Python"], repo:GH+"premier-league-season-forecast", img:"images/premier-league-season-forecast.jpg", art:"line"},
   {t:"Premier League player scouting", c:"Sports analytics · StatsBomb & Transfermarkt", cat:"ai",
    d:"Finds statistically similar replacement players with age and budget filters.",
-   tags:["Similarity search","Scouting","Python"], repo:GH+"premier-league-player-scouting", art:"dots"}
+   tags:["Similarity search","Scouting","Python"], repo:GH+"premier-league-player-scouting", img:"images/premier-league-player-scouting.jpg", art:"dots"}
 ];
 const CATS = [["all","All"],["bi","Analytics & BI"],["ai","ML & AI"],["de","Data engineering"]];
 const KIT = [
@@ -329,7 +330,7 @@ const renderGrid = () => {
   const list = PROJECTS.filter(p => cat==="all" || p.cat===cat);
   $("grid").innerHTML = list.length ? list.map(p => `
     <article class="card">
-      <a class="thumb" href="${esc(p.live||p.repo)}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">${thumb(p.art)}</a>
+      <a class="thumb" href="${esc(p.live||p.repo)}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">${p.img?`<img src="${esc(p.img)}" alt="" loading="lazy" width="960" height="600">`:thumb(p.art)}</a>
       <div class="body">
         <span class="client">${esc(p.c)}</span>
         <h3>${esc(p.t)}</h3>
